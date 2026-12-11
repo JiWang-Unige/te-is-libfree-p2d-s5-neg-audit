@@ -1,0 +1,5 @@
+# Google AI Studio — §5 gate stage-audit, round 2: NOT COMPLETED (technical failure)
+- 2026-12-11 14:59–15:14 CET, Gemini 4 Hydrogen, Thinking Extra High, URL context + Google Search.
+- Attempt 1 (36 raw links, https://aistudio.google.com/prompts/1qoyGh_oPiaO7MT8vQ09rsFqe8oSG9WGM): model turn with thinking only, no visible text; follow-up "please write the answer" → "An internal error has occurred."
+- Attempt 2 (new chat, 16 raw links, https://aistudio.google.com/prompts/1tipbJWFKB4kTKDBoiWTnP48EIJaaBYvk): thought 3m49s, no visible text; follow-up "write the answer without further browsing" → it replied that no file contents were in its context and declined to assign any PASS/WARN/FAIL (correctly, rather than fabricating).
+- Outcome: no round-2 review from AI Studio. Its round-1 review (PASS-with-WARN) stands as its last verdict; its only verdict-relevant point (STOP row read as 或/OR) was rejected as a factual error and that rejection was independently confirmed by ChatGPT R2 (PREREG_section5.md L4–6: STOP uses 且).

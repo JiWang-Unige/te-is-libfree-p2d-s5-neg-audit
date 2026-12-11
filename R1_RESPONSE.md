@@ -26,3 +26,9 @@ Round-1 reviews (independent): review/CHATGPT_review_S5_R1.md (FAIL on the decis
 - Formal gate outcome: **INCONCLUSIVE — no PREREG §5 row met.** seqp B − A −1.6 pp [−5.4, +1.3]; STOP has 2 of 3 conditions (2.86× clusters; CI upper < +2); the end-slope CI upper is > +1 under both definitions.
 - Operational decision (post-result, recorded separately): **pause / adjust** — do not scale the same kind of training data to 50k; work on the failing groups instead: stage-1 end ranking (top-5 pruning loses 20 events, mostly IS110 in E. faecium) and candidate coverage (IS3: 14 events without any correct dense candidate). No new candidate generator is built here; coordinated with a sibling direction.
 - Retracted: "ranker saturated", "more data cannot help by mechanism", "tool model has no sequence features", "falls in the STOP/adjust row".
+
+## Round 2 outcome
+- ChatGPT R2: PASS-with-WARN, no new verdict-changing error (review/CHATGPT_review_S5_R2.md). Wording fixes applied: aggregate orcS2 is 83/124 in both A and B, but 4 IS110 events change status (2 lost, 2 gained); stage-1 pruning failures = 20 overall, 14 IS110, 13 E. faecium, joint 13; diagnostics are restricted to primary DEV, seqp A, strict ≤ 2 bp. scripts/d5_check.py now also asserts the expected job grid, unique event ids and arm counts against meta.tsv (passes).
+- U000 sensitivity (U000 removed from training): seqp B − A 0.0 [−3.4, +3.3]; tool B − A +3.2 [−1.0, +6.8]. Formal outcome unchanged (INCONCLUSIVE); the tool-model gain is not robust.
+- AI Studio R2: not completed (technical failures; review/AISTUDIO_review_S5_R2.md).
+- Final: formal outcome INCONCLUSIVE; operational decision pause/adjust. Audit closed.
