@@ -15,6 +15,7 @@ genome coordinates, boundary truth, or the sealed test-set manifests (not used b
 | `preds/jobs.tsv`, `preds/pred_<model>_<cfg>_s<seed>.tsv` | Per-DEV-event outcome of each of 50 jobs (model seqp / tool × cfg A, B, F0.125, F0.25, F0.5 × seeds 0–4). Predicted coordinates removed; columns c0/c2/c5 (chosen pair within 0/2/5 bp at both ends of the ambiguity-aware strict truth set), cL* (length-only variant), orcD2 (any dense candidate pair within 2 bp), orcG2 (any exact tool-proposed pair within 2 bp), ntrain, ktrain (training clusters), nnew, sec. |
 | `results/gates.tsv`, `summary.tsv`, `meta.tsv` | Outputs of `d5_run.py ... eval`. |
 | `results/oracle_by_cfg.tsv`, `oracle_by_family_primary.tsv` | Oracle tables (author-computed from `preds/`). |
+| `R1_RESPONSE.md`, `results/diag/`, `data/dev_events.tsv`, `scripts/d5_check.py`, `review/` | Round 2: handling of round-1 reviews, stage-2 oracle diagnostics, DEV-only event table, completeness check, round-1 review records. |
 | `CLAIMS_TO_VERIFY.md` | The author's reading — **claims to verify, not facts**. |
 | `MANIFEST.tsv` | sha256 and line counts. |
 

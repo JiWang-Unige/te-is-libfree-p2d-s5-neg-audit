@@ -1,0 +1,24 @@
+# ChatGPT web — §5 gate stage-audit, round 1 (faithful excerpt)
+- Date: 2026-12-11 ~15:00–15:10 CET. Project: TE项目. URL: https://chatgpt.com/g/g-p-6aff20a462a08191bddc0ab485ec6377-texiang-mu/c/6b1bfd72-d1bc-83ed-a62a-4b527bea5eb6 (title "Negative scale-up audit"). Thinking: page showed no selector (default). GitHub connector: public te-is-libfree-p2d-s5-neg-audit + private te-is-libfree-p2d-audit (s5_gate/, scripts/d0_*.py, prereg/DECISIONS.md D-19–D-21). Prompt: discussion/PROMPT_stage_audit_S5_EN.txt.
+- Its own verification scope: recomputed primary seqp A/B/F0.5 (15 jobs) independently; did not validate all 50 files (connector call limit), did not verify MANIFEST checksums, did not retrain, did not compare paper-1 tool scripts byte-for-byte.
+- Overall: **FAIL (verdict-changing) — on the decision label only**; the negative numerical result is accepted as reproducible.
+
+## Numbers (independent)
+B − A −1.613 [−5.495, +1.333] (author −1.613 [−5.442, +1.258]); B − F0.5 −0.484 [−3.505, +2.247]. Per doubling of total clusters −0.85 [−6.28, +3.93]. Headroom 29 / 17 IS110 / 15 E. faecium confirmed; orcD2 0.8306.
+
+## Items
+- A Integrity — WARN. A5 FAIL: classifying under the registered STOP/adjust row is unsupported. A3 WARN: evaluation reproduced from exported per-event outcomes, not the full training/truth pipeline (coordinates omitted).
+- B Arms — WARN. B1: F arms not nested (seed depends on fraction, d5_run.py:64–66); B − F0.5 still valid, intermediate increments mix size and composition. B2: the 5 seeds are not 5 independent fits for A/B (d0_run.py:19–21 LightGBM seed fixed; L191 parity split: seeds 0/2/4 identical, 1/3 swap halves).
+- C Statistics — PASS with qualifications: p_le0 is a bootstrap sign proportion, not a calibrated p; CI conditional on trained models; primary_indep identical to primary (124 events) — not independent corroboration. C2 WARN: d5_run swallows worker exceptions (L88–91), prints D5_DONE regardless, eval silently skips missing files and inner-joins → add completeness assertions.
+- D Gate — FAIL: none of the rows met → literal outcome "INCONCLUSIVE / NO REGISTERED ROW MET", not formal STOP. Slope denominator ambiguity (added vs total clusters): STOP slope condition fails under both; report total-cluster normalisation as sensitivity.
+- E Oracles — WARN: D-21 retraction correct, but orcD2 is the ceiling of the whole two-stage architecture; the immediate stage-2 ceiling is the oracle over the actual stage-2 candidate set (proposed name orcS2; d0_run.py:164–167 top-5 × top-5 + g0). The 29 recoverable errors cannot yet be split between stage-1 pruning and stage-2 ranking; export orcS2 before claiming a remedy.
+- F Build / resume — WARN: feature/coordinate parity PASS on all listed components; no label→feature leakage. F2: matching is "boundary-error-blind, reference-locus-conditioned", not fully truth-blind (locus from truth used to associate calls) — use that terminology; not an end-to-end de novo annotation test. F3: "tool" model is not sequence-free (stage-2 PAIRF includes tsd_ex, tsd_1, tir_id, tir_pre) — D-20 "无序列特征" too strong. F4: -s→-f fix correct; remaining weaknesses: partial dirs reused, R1 not in status line, outputs checked for existence not completeness, 5 rerun genomes not checksum-verified; d5_chain does not fail-close.
+- G Analyses — PASS: required before archival: validate 50 files + hashes; correct label. High priority: export orcS2; leave-one-species-out influence. Optional: independent OOF partitions, nested F arms, larger DEV (rough estimate 125–130 primary clusters for added-cluster slope CI upper < +1; ~250 for total-cluster slope). Don't prioritise 50k. Tool-model gain matters: test seqp×data interaction (point ≈ −7.26 pp) with paired cluster bootstrap.
+- H Wording — FAIL as classified. "Stop expanding similar data for now" PASS; "similar data cannot improve the ranker" FAIL; "ranker saturated" FAIL; D0 GO separate PASS; resource value separate PASS (§5 L10); resource count not audited here (WARN).
+
+## Must-fix
+M1 formal outcome = INCONCLUSIVE / NO REGISTERED ROW MET. M2 record PAUSE/adjust separately as a post-result resource-allocation decision. M3 disclose slope ambiguity with both calculations. M4 completeness assertions (jobs, seeds, DEV membership). M5 remove saturation / impossibility / sequence-free-tool wording.
+## Should-fix
+S1 export stage-2 oracle, decompose the 29 errors. S2 F arms not nested. S3 seeds not independent. S4 matching terminology. S5 checksum-validate resumed tool outputs. S6 seqp×data interaction bootstrap. S7 family/species influence analyses.
+## Suggested D-22 text (summary)
+Registered outcome INCONCLUSIVE; operational decision PAUSE AND ADJUST: no direct 50k expansion; prioritise error analysis (IS110, E. faecium); orcD2 0.831 vs seqp A 0.597 → 29 recoverable errors, not saturation; distinguish stage-1 pruning vs stage-2 ranking; D0 GO and D-NEW resource outside scope.
